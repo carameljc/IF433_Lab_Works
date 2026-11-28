@@ -30,9 +30,12 @@ fun main() {
         println(it.diagnose())
     }
 
-    // with untuk format summary
     println("\n=== SUMMARY ===")
     with(homeDevices) {
         println("Total perangkat terdaftar: ${this.size}")
     }
+
+    // Kalkulasi total daya dengan run
+    val totalPower = homeDevices.run { sumOf { it.powerLoad } }
+    println("Total daya terpakai: $totalPower Watt")
 }
