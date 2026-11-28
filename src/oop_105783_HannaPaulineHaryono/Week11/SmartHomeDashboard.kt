@@ -35,7 +35,11 @@ fun main() {
         println("Total perangkat terdaftar: ${this.size}")
     }
 
-    // Kalkulasi total daya dengan run
     val totalPower = homeDevices.run { sumOf { it.powerLoad } }
     println("Total daya terpakai: $totalPower Watt")
+
+    println("\n=== SMART HOME DASHBOARD ===")
+    homeDevices.forEach { println(it.diagnose()) }
+
+    println("=== DASHBOARD SELESAI ===")
 }
