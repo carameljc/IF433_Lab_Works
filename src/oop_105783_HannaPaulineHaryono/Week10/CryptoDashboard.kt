@@ -19,4 +19,15 @@ fun main() {
     txRepo.add(Transaction("TX001", 0.25))
     txRepo.add(Transaction("TX002", 150.0))
     txRepo.add(Transaction("TX003", 1.5))
+
+    println("\n=== DAFTAR TRANSAKSI ===")
+    txRepo.getAll().forEach { tx ->
+        println("Transaksi ${tx.id}: ${tx.amount}")
+    }
+
+    println("\n=== TEST SEARCH ===")
+    val found = coinRepo.search { it.name == "ETH" }
+    found.forEach { println("Ditemukan: $it") }
+
+    println("\n=== DASHBOARD SELESAI ===")
 }
