@@ -31,5 +31,7 @@ fun main() {
         println("Peringatan Stok: ${e.message}")
     } catch (e: Exception) {
         println("Terjadi kesalahan tidak terduga: ${e.message}")
+    } finally {
+        println("Siklus pengecekan dispenser pagi selesai.")
     }
 }
