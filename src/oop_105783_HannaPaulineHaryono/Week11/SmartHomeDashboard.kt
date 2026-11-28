@@ -25,9 +25,14 @@ fun main() {
 
     homeDevices.add(SmartDevice("Picolo's Auto Feeder", "Pet Care", true, 10))
 
-    // Pencarian aman dengan ?.let
     val searchResult = homeDevices.find { it.category == "Camera" }
     searchResult?.let {
         println(it.diagnose())
+    }
+
+    // with untuk format summary
+    println("\n=== SUMMARY ===")
+    with(homeDevices) {
+        println("Total perangkat terdaftar: ${this.size}")
     }
 }
