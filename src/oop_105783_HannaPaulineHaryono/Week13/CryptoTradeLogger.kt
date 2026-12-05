@@ -52,6 +52,8 @@ fun main() {
     )
     saveTrades(trades, "crypto_trades.csv")
 
-    // Menyuntikkan baris kotor untuk menguji ketahanan sistem
     File("crypto_trades.csv").appendText("CORRUPT_ID,DOGEUSDT,Hold,XX,YY\n")
+
+    val loadedData = loadTrades("crypto_trades.csv")
+    val totalPnl = loadedData.sumOf { it.pnl }
 }
