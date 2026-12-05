@@ -51,4 +51,7 @@ fun main() {
         TradeRecord(3, "SOLUSDT", "Long", 75.0, 12.75)
     )
     saveTrades(trades, "crypto_trades.csv")
+
+    // Menyuntikkan baris kotor untuk menguji ketahanan sistem
+    File("crypto_trades.csv").appendText("CORRUPT_ID,DOGEUSDT,Hold,XX,YY\n")
 }
